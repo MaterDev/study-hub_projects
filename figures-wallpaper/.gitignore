@@ -1,0 +1,10 @@
+# Built player and its log
+/FiguresWallpaper
+/player.log
+
+# Media stays on disk, not in git: only the still is tracked
+/video/*
+!/video/still.jpg
+
+# RIFE release (436 MB download; see make-smooth.sh)
+/tools/rife-download/
