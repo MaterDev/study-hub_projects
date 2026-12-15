@@ -2,6 +2,8 @@
 
 A live desktop wallpaper for macOS: plays a looping clip behind the desktop icons on every screen, fades into a still where the motion settles, holds it, then starts again. Personal project, kept in this repo so it stays in one place with the other Study Hub work.
 
+The full retrospective and project review live in Study Hub under **Review → Project studies → Figures Wallpaper** (`hub/sections/project-studies/`, module `figures-wallpaper`).
+
 ## Use
 
 - `./install.sh` builds the player and sets it to start at login (launch agent `local.figures-wallpaper`).
