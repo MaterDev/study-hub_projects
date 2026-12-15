@@ -4,7 +4,7 @@ A single-page immersive room about what the word love means, and how people prac
 
 Key reads the charter and the scope in the study hub, in the Projects section, module What Is Love.
 
-This folder is one experiment in https://github.com/MaterDev/study-hub-projects. It is the build side:
+This folder is one experiment in https://github.com/MaterDev/study-hub_projects. It is the build side:
 
 - `CHARTER.md` and `SCOPE.md` match the hub lessons.
 - `BUILD-PLAN.md` is the stages. The spoken lessons for each stage are owned by the craft repo, in `projects/what-is-love/TEACHING-PLAN.md` there.

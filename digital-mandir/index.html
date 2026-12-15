@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Digital Mandir</title>
+<meta name="description" content="A small, dim digital shrine to Shiva and Shakti. An independent study.">
+<meta name="theme-color" content="#100c09">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a-digital-mandir.netlify.app/">
+<meta property="og:title" content="A Digital Mandir">
+<meta property="og:description" content="A small, dim digital shrine to Shiva and Shakti. An independent study.">
+<meta property="og:image" content="https://a-digital-mandir.netlify.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Digital Mandir. A dim shrine to Shiva and Shakti.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Digital Mandir">
+<meta name="twitter:description" content="A small, dim digital shrine to Shiva and Shakti. An independent study.">
+<meta name="twitter:image" content="https://a-digital-mandir.netlify.app/og.jpg">
+<meta name="twitter:image:alt" content="A Digital Mandir. A dim shrine to Shiva and Shakti.">
+<style>
+  @font-face {
+    font-family: "Amita";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("shiva-shakti-assets/fonts/Amita-Bold-Devanagari.woff2") format("woff2");
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+  }
+  @font-face {
+    font-family: "Amita";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("shiva-shakti-assets/fonts/Amita-Bold.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  html, body { margin: 0; height: 100%; background: #100c09; overflow: hidden; touch-action: none; overscroll-behavior: none; }
+  #c { width: 100%; height: 100%; display: block; touch-action: none; }
+  #status {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: #100c09; color: #eadccb;
+    font: 15px/1.4 Palatino, "Iowan Old Style", serif;
+    z-index: 6;
+  }
+  #status.gone { display: none; }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 28px; text-align: center;
+    color: #eadccb; font: 14px/1.45 Palatino, "Iowan Old Style", serif;
+    pointer-events: none; transition: opacity 1.4s ease;
+    text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  }
+  #hint.gone { opacity: 0; }
+  #credit {
+    position: fixed; left: 14px; bottom: 12px; max-width: 42%;
+    color: rgba(234,220,203,.55);
+    font: 11px/1.3 Palatino, serif;
+  }
+  .zoom { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 2; }
+  .zoom button,
+  #audioToggle {
+    width: 36px; height: 36px; border-radius: 18px;
+    border: 1px solid rgba(234,220,203,.45);
+    background: rgba(16,12,9,.5); color: #eadccb;
+    font: 18px/1 Palatino, serif; cursor: pointer;
+  }
+  #audioToggle {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    width: auto; min-width: 7.5rem; height: 36px; padding: 0 14px;
+    font: 13px/1 Palatino, "Iowan Old Style", serif; z-index: 2;
+  }
+  #journeyLabel {
+    position: fixed; left: 0; top: 0; transform: translate(-50%, -120%);
+    color: #fff; font: 18px/1.2 Palatino, "Iowan Old Style", serif;
+    letter-spacing: 0.08em; white-space: nowrap; pointer-events: none; z-index: 5;
+    opacity: 0; transition: opacity 0.35s ease;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(16,12,9,0.45);
+    text-shadow: 0 0 12px rgba(255,255,255,.85);
+  }
+  #chose {
+    position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center;
+    color: #f7f1e8; pointer-events: none; z-index: 4;
+    opacity: 0; transition: opacity 1.15s ease;
+    text-shadow: 0 2px 18px rgba(0,0,0,.78), 0 0 28px rgba(0,0,0,.4);
+  }
+  #chose .word {
+    font-family: "Amita", "Devanagari Sangam MN", serif;
+    font-weight: 700; font-size: 290px; line-height: 0.92;
+    letter-spacing: 0; white-space: nowrap;
+  }
+  #chose .gloss {
+    margin-top: 8px;
+    font: 22px/1 Palatino, "Iowan Old Style", serif;
+    letter-spacing: 0.28em; text-indent: 0.28em;
+    color: rgba(247,241,232,.82);
+  }
+  #chose.on { opacity: 0.94; }
+  #journeyStart {
+    display: none;
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    z-index: 5; min-height: 44px; padding: 0 18px;
+    border-radius: 22px; border: 1px solid rgba(234,220,203,.55);
+    background: rgba(16,12,9,.72); color: #f6efe6;
+    font: 16px/1 Palatino, "Iowan Old Style", serif;
+    letter-spacing: 0.04em; cursor: pointer;
+  }
+  html[data-tier="phone"] #journeyStart,
+  html[data-tier="tablet"] #journeyStart { display: inline-flex; align-items: center; justify-content: center; }
+  html[data-tier="phone"] #journeyStart.gone,
+  html[data-tier="tablet"] #journeyStart.gone,
+  #journeyStart.gone { display: none; }
+  html[data-tier="phone"] #hint,
+  html[data-tier="tablet"] #hint { bottom: calc(124px + env(safe-area-inset-bottom)); }
+  html[data-tier="phone"] #audioToggle,
+  html[data-tier="tablet"] #audioToggle,
+  html[data-tier="phone"] .zoom,
+  html[data-tier="tablet"] .zoom { display: none; }
+  html[data-tier="phone"] .zoom button,
+  html[data-tier="tablet"] .zoom button { width: 44px; height: 44px; }
+  html[data-tier="phone"] #credit {
+    top: calc(8px + env(safe-area-inset-top));
+    bottom: auto; left: 10px; right: 10px; max-width: none;
+    font-size: 9px;
+  }
+  html[data-tier="phone"] #chose .word { font-size: 211px; }
+  html[data-tier="phone"] #chose .gloss { font-size: 17px; letter-spacing: 0.22em; text-indent: 0.22em; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="status">Preparing the room</div>
+<canvas id="c"></canvas>
+<div id="hint">Drag to look<br>Scroll to zoom · WASD to move</div>
+<div id="credit">Shiva linga by MiniPoly, CC BY. Durga by Nioma van der Steen, CC BY. Lakshmi by Baardus, CC BY. Hanuman by Addere Creations, CC BY. Saraswati by Francesco Coldesina, CC BY. Krishna by Giravolt, CC BY. OM chant by RibhavAgrawal, Pixabay. Journey music by Musinova, Pixabay Content License</div>
+<button id="journeyStart" type="button">Take the journey</button>
+<button id="audioToggle" type="button" aria-pressed="false">Play chant</button>
+<div class="zoom">
+  <button id="zin" type="button" aria-label="Zoom in">+</button>
+  <button id="zout" type="button" aria-label="Zoom out">−</button>
+</div>
+<div id="journeyLabel">Take the journey</div>
+<div id="chose" aria-label="Karma"><span class="word" lang="sa">कर्म</span><span class="gloss">(karma)</span></div>
+<script>
+window.addEventListener('error', (e) => {
+  const s = document.getElementById('status');
+  if (s && !s.classList.contains('gone')) s.textContent = e.message || 'Script error';
+});
+window.addEventListener('unhandledrejection', (e) => {
+  const s = document.getElementById('status');
+  const reason = e.reason && e.reason.message ? e.reason.message : String(e.reason);
+  if (s && !s.classList.contains('gone')) s.textContent = reason;
+});
+
+(function () {
+  const OM_PATH = 'audio/om.mp3';
+  const JOURNEY_PATH = 'audio/journey.mp3';
+  const btn = document.getElementById('audioToggle');
+  const canvas = document.getElementById('c');
+  if (!btn) return;
+
+  function assetUrl(path) {
+    const table = window.SHRINE_ASSETS;
+    if (table && table[path]) return table[path];
+    return 'shiva-shakti-assets/' + path;
+  }
+
+  const chant = new Audio(assetUrl(OM_PATH));
+  chant.loop = true;
+  chant.preload = 'auto';
+  chant.volume = 0.42;
+  chant.setAttribute('playsinline', '');
+
+  const journey = new Audio(assetUrl(JOURNEY_PATH));
+  journey.loop = true;
+  journey.preload = 'auto';
+  journey.volume = 0;
+  journey.setAttribute('playsinline', '');
+
+  let chantStarted = false;
+  let playing = false;
+  let front = 'chant';
+  let audioCtx = null;
+  let chantGain = null;
+  let journeyGain = null;
+  let journeyAnalyser = null;
+  let graphReady = false;
+  let chantMark = 0;
+  let epoch = 0;
+  let chantUnlocked = false;
+  let journeyUnlocked = false;
+  let beatEnv = 0;
+  let beatAvg = 0.08;
+  const beatBins = new Uint8Array(32);
+
+  function ensureContext() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || audioCtx) return;
+    audioCtx = new AC();
+  }
+
+  // The media element keeps playing out loud until the context is actually
+  // running. Creating the source node before that steals the audio and, while
+  // the context stays suspended, the room is silent.
+  function buildGraph() {
+    if (graphReady || !audioCtx || audioCtx.state !== 'running') return;
+    try {
+      chantGain = audioCtx.createGain();
+      journeyGain = audioCtx.createGain();
+      chantGain.gain.value = 0;
+      journeyGain.gain.value = 0;
+      journeyAnalyser = audioCtx.createAnalyser();
+      journeyAnalyser.fftSize = 256;
+      journeyAnalyser.smoothingTimeConstant = 0.62;
+      const chantSrc = audioCtx.createMediaElementSource(chant);
+      const journeySrc = audioCtx.createMediaElementSource(journey);
+      chantSrc.connect(chantGain);
+      chantGain.connect(audioCtx.destination);
+      journeySrc.connect(journeyAnalyser);
+      journeyAnalyser.connect(journeyGain);
+      journeyGain.connect(audioCtx.destination);
+      chant.volume = 1;
+      journey.volume = 1;
+      graphReady = true;
+      applyLevels();
+    } catch (err) {
+      console.warn('audio graph', err);
+    }
+  }
+
+  function applyLevels() {
+    const chantLevel = front === 'chant' && playing ? 0.42 : 0;
+    const journeyLevel = front === 'journey' && playing ? 0.5 : 0;
+    if (graphReady && chantGain && journeyGain) {
+      try { chantGain.gain.value = chantLevel; } catch (e) {}
+      try { journeyGain.gain.value = journeyLevel; } catch (e) {}
+      return;
+    }
+    chant.volume = chantLevel;
+    journey.volume = journeyLevel;
+  }
+
+  function kickContext() {
+    ensureContext();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'running') {
+      buildGraph();
+      return;
+    }
+    const pending = audioCtx.resume();
+    if (pending && pending.then) {
+      pending.then(() => { if (audioCtx.state === 'running') buildGraph(); }).catch(() => {});
+    }
+  }
+
+  function fadeGain(gain, target, ms) {
+    if (!gain || !audioCtx) return;
+    const to = Math.max(0, target);
+    const now = audioCtx.currentTime;
+    const dur = Math.max(0.05, ms / 1000);
+    // iOS drops a ramp that starts in the future, and a thrown setValueAtTime
+    // used to abort the rest of playChant and leave the file playing at gain 0.
+    try {
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(to, now + dur);
+    } catch (err) {
+      try { gain.gain.value = to; } catch (e) {}
+    }
+    const gen = (gain._fadeGen || 0) + 1;
+    gain._fadeGen = gen;
+    window.setTimeout(() => {
+      if (!audioCtx || gain._fadeGen !== gen) return;
+      if (Math.abs(gain.gain.value - to) <= 0.05) return;
+      try {
+        gain.gain.cancelScheduledValues(audioCtx.currentTime);
+        gain.gain.value = to;
+      } catch (e) {}
+    }, ms + 60);
+  }
+
+  function unlock() {
+    kickContext();
+  }
+
+  // iOS only allows play() inside the tap. Call it immediately, and do not
+  // pause until that play() has actually started, or the unlock is lost.
+  function arm(el, flag) {
+    unlock();
+    if (flag === 'chant' && chantUnlocked) return null;
+    if (flag === 'journey' && journeyUnlocked) return null;
+    const pending = el.play();
+    if (pending && pending.then) {
+      pending.then(() => {
+        if (flag === 'chant') chantUnlocked = true;
+        else journeyUnlocked = true;
+      }).catch(() => {});
+    }
+    return pending;
+  }
+
+  function pulse() {
+    if (!journeyAnalyser || !graphReady) return 0;
+    journeyAnalyser.getByteFrequencyData(beatBins);
+    let energy = 0;
+    for (let i = 1; i < 7; i++) energy += beatBins[i];
+    energy /= 6 * 255;
+    beatAvg = beatAvg * 0.92 + energy * 0.08;
+    const kick = Math.max(0, energy - beatAvg * 1.06);
+    beatEnv = Math.max(kick * 4.4, beatEnv * 0.82);
+    return Math.min(1, beatEnv);
+  }
+
+  function setBtn() {
+    if (playing) {
+      btn.textContent = 'Pause';
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', front === 'journey' ? 'Pause journey music' : 'Pause OM chanting');
+    } else if (front === 'journey') {
+      btn.textContent = 'Resume';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Resume journey music');
+    } else if (chantStarted) {
+      btn.textContent = 'Resume';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Play OM chanting');
+    } else {
+      btn.textContent = 'Play chant';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Play OM chanting');
+    }
+  }
+
+  function playChant() {
+    kickContext();
+    const token = ++epoch;
+    front = 'chant';
+    journey.loop = true;
+    if (journeyGain) fadeGain(journeyGain, 0, 80);
+    else journey.volume = 0;
+    arm(chant, 'chant');
+    const journeyPlay = arm(journey, 'journey');
+    const started = chant.play();
+    const silenceJourney = () => { if (front !== 'journey') journey.pause(); };
+    if (journeyPlay && journeyPlay.then) journeyPlay.then(silenceJourney).catch(silenceJourney);
+    else silenceJourney();
+    playing = true;
+    chantStarted = true;
+    if (chantGain) fadeGain(chantGain, 0.42, 220);
+    else chant.volume = 0.42;
+    applyLevels();
+    setBtn();
+    if (started && started.then) {
+      started.then(() => {
+        if (token !== epoch || front !== 'chant') chant.pause();
+      }).catch(() => {
+        if (token !== epoch) return;
+        playing = false;
+        setBtn();
+      });
+    }
+  }
+
+  function beginJourney(opts) {
+    kickContext();
+    if (front === 'journey' && !journey.paused && journeyUnlocked) return;
+    const fresh = !opts || opts.fresh !== false;
+    const token = ++epoch;
+    front = 'journey';
+    if (chant.currentTime > 0.2) chantMark = chant.currentTime;
+    if (chantGain) fadeGain(chantGain, 0, 140);
+    else chant.volume = 0;
+    journey.loop = true;
+    arm(chant, 'chant');
+    arm(journey, 'journey');
+    if (fresh && journey.currentTime > 0.35) {
+      try { journey.currentTime = 0; } catch (err) {}
+    }
+    const started = journey.play();
+    chant.play().then(() => {
+      if (front !== 'chant') chant.pause();
+    }).catch(() => {});
+    playing = true;
+    if (journeyGain && audioCtx) {
+      const now = audioCtx.currentTime;
+      try {
+        journeyGain.gain.cancelScheduledValues(now);
+        const start = now + 0.02;
+        journeyGain.gain.setValueAtTime(0.22, start);
+        journeyGain.gain.linearRampToValueAtTime(0.5, start + 0.8);
+      } catch (err) {
+        try { journeyGain.gain.value = 0.5; } catch (e) {}
+      }
+    } else journey.volume = 0.5;
+    applyLevels();
+    setBtn();
+    if (started && started.then) {
+      started.then(() => {
+        if (token !== epoch || front !== 'journey') journey.pause();
+      }).catch((err) => {
+        console.warn('journey audio', err);
+        if (token !== epoch) return;
+        playing = false;
+        setBtn();
+      });
+    }
+  }
+
+  function endJourney() {
+    const token = ++epoch;
+    front = 'chant';
+    journey.loop = false;
+    if (journeyGain) fadeGain(journeyGain, 0, 900);
+    else journey.volume = 0;
+    window.setTimeout(() => {
+      if (token !== epoch) return;
+      journey.pause();
+    }, 980);
+    window.setTimeout(() => {
+      if (token !== epoch || front !== 'chant') return;
+      const go = () => {
+        if (token !== epoch || front !== 'chant') return;
+        if (chantMark > 0.4) {
+          try { chant.currentTime = chantMark; } catch (err) {}
+        }
+        chant.play().then(() => {
+          if (token !== epoch || front !== 'chant') { chant.pause(); return; }
+          chantStarted = true;
+          playing = true;
+          if (chantGain) fadeGain(chantGain, 0.42, 1000);
+          else chant.volume = 0.42;
+          setBtn();
+        }).catch(() => { playing = false; setBtn(); });
+      };
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().then(go).catch(go);
+      else go();
+    }, 420);
+  }
+
+  function pauseFront() {
+    epoch += 1;
+    journey.pause();
+    chant.pause();
+    if (chant.currentTime > 0.2) chantMark = chant.currentTime;
+    playing = false;
+    setBtn();
+  }
+
+  journey.addEventListener('stalled', () => {});
+  journey.addEventListener('error', () => { playing = false; setBtn(); });
+
+  btn.addEventListener('click', () => {
+    if (playing) pauseFront();
+    else if (front === 'journey') beginJourney({ fresh: false });
+    else playChant();
+  });
+
+  function onFirstGesture(e) {
+    if (front === 'journey' || chantStarted) return;
+    if (e && e.target === canvas) return;
+    playChant();
+  }
+  window.addEventListener('keydown', onFirstGesture, { once: true });
+
+  // The first touch has to call play() itself. A phone will not start
+  // audio later, including when the journey reaches its end.
+  window.addEventListener('pointerdown', (e) => {
+    const target = e.target;
+    const onJourneyBtn = target && target.closest && target.closest('#journeyStart');
+    unlock();
+    if (!(chantUnlocked && journeyUnlocked)) {
+      arm(chant, 'chant');
+      arm(journey, 'journey');
+    }
+    // play() has to happen in this turn. A timeout is no longer a user gesture.
+    if (onJourneyBtn || front === 'journey' || chantStarted) return;
+    playChant();
+  }, { capture: true });
+  window.addEventListener('pointerup', () => { kickContext(); }, { capture: true });
+  window.addEventListener('click', () => { kickContext(); }, { capture: true });
+
+  window.shrineAudio = {
+    beginJourney, endJourney, pauseFront, pulse, unlock,
+    get ctx() { return audioCtx; }
+  };
+  setBtn();
+})();
+</script>
+<script type="module" src="shiva-shakti-assets/scene.js?v=86"></script>
+</body>
+</html>
