@@ -2,7 +2,7 @@
 
 This is the how. Nothing here is permission to start. The conductor has to say Key agreed. The room is not started. The films are not started.
 
-The reading copy is the scope in the study hub. This file matches those stages. It does not keep a second teaching plan. The spoken lessons are `immersive-web-craft/projects/what-is-love/TEACHING-PLAN.md`.
+The reading copy is the scope in the study hub. This file matches those stages. It does not keep a second teaching plan. The spoken lessons are `immersive-experience-craft/projects/what-is-love/TEACHING-PLAN.md`.
 
 No duration is assigned.
 

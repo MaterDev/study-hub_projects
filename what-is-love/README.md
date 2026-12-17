@@ -10,4 +10,4 @@ This folder is one experiment in https://github.com/MaterDev/study-hub_projects.
 - `BUILD-PLAN.md` is the stages. The spoken lessons for each stage are owned by the craft repo, in `projects/what-is-love/TEACHING-PLAN.md` there.
 - `mood/` is the research, the storyboard, and `MUSIC.md`, the piece and its license.
 
-The skills for making the experience live in `immersive-web-craft`. Open that repo and you are briefed. This one assumes you already read its conductor. Study Hub only holds the charter Key reads.
+The skills for making the experience live in `immersive-experience-craft`. Open that repo and you are briefed. This one assumes you already read its conductor. Study Hub only holds the charter Key reads.
